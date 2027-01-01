@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA MEME JACKPOT 777</title>
+    <!-- Load Tailwind CSS for responsive layout & utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bungee for chunky arcade headers, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Arcade & Meme Animations */
+        :root {
+            --neon-pink: #ff2a85;
+            --neon-cyan: #00f0ff;
+            --neon-gold: #ffd700;
+            --neon-purple: #b5179e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 30%, #240b36 0%, #0f071f 55%, #05020a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-arcade {
+            font-family: 'Bungee', cursive;
+        }
+
+        /* Chaotic floating background items */
+        #bg-chaos {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floater {
+            position: absolute;
+            bottom: -12vh;
+            opacity: 0.24;
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.35));
+            animation: driftUp linear infinite;
+            will-change: transform;
+        }
+
+        .meme-sticker {
+            font-family: Impact, 'Arial Black', 'Bungee', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 0.65rem;
+            border: 2px solid currentColor;
+            background: rgba(12, 5, 28, 0.55);
+            box-shadow: 0 0 12px currentColor, inset 0 0 8px rgba(255, 255, 255, 0.15);
+            white-space: nowrap;
+            opacity: 0.22;
+        }
+
+        @keyframes driftUp {
+            0% {
+                transform: translateY(0) rotate(var(--start-rot, 0deg)) translateX(0px);
+            }
+            50% {
+                transform: translateY(-60vh) rotate(calc(var(--start-rot, 0deg) + 180deg)) translateX(var(--drift-x, 35px));
+            }
+            100% {
+                transform: translateY(-130vh) rotate(calc(var(--start-rot, 0deg) + 360deg)) translateX(calc(var(--drift-x, 35px) * -0.7));
+            }
+        }
+
+        @keyframes driftUpWobble {
+            0% {
+                transform: translateY(0) rotate(var(--start-rot, -8deg)) translateX(0px) scale(0.95);
+            }
+            25% {
+                transform: translateY(-32vh) rotate(calc(var(--start-rot, -8deg) + 12deg)) translateX(var(--drift-x, 30px)) scale(1.05);
+            }
+            50% {
+                transform: translateY(-64vh) rotate(calc(var(--start-rot, -8deg) - 10deg)) translateX(calc(var(--drift-x, 30px) * -0.8)) scale(0.98);
+            }
+            75% {
+                transform: translateY(-96vh) rotate(calc(var(--start-rot, -8deg) + 10deg)) translateX(calc(var(--drift-x, 30px) * 0.6)) scale(1.04);
+            }
+            100% {
+                transform: translateY(-130vh) rotate(var(--start-rot, -8deg)) translateX(0px) scale(0.95);
+            }
+        }
+
+        /* Arcade Machine Frame */
+        .machine-chassis {
+            background: linear-gradient(160deg, #2b1055 0%, #16092e 60%, #0d051a 100%);
+            border: 6px solid var(--neon-cyan);
+            box-shadow:
+                0 0 30px rgba(0, 240, 255, 0.55),
+                0 0 70px rgba(255, 42, 133, 0.35),
+                inset 0 0 35px rgba(0, 0, 0, 0.85);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        /* Rainbow Jackpot Mode */
+        .jackpot-active .machine-chassis {
+            animation: rainbowBorder 0.25s linear infinite, machineShake 0.15s ease-in-out infinite;
+        }
+
+        /* Subtle Beat/Pulse Glow when BGM is playing */
+        .bgm-playing .machine-chassis {
+            animation: bgmPulse 0.9s ease-in-out infinite alternate;
+        }
+
+        .bgm-playing.jackpot-active .machine-chassis {
+            animation: rainbowBorder 0.25s linear infinite, machineShake 0.15s ease-in-out infinite;
+        }
+
+        @keyframes bgmPulse {
+            0% {
+                box-shadow:
+                    0 0 20px rgba(0, 240, 255, 0.45),
+                    0 0 50px rgba(255, 42, 133, 0.25),
+                    inset 0 0 25px rgba(0, 0, 0, 0.8);
+            }
+            100% {
+                box-shadow:
+                    0 0 32px rgba(0, 240, 255, 0.78),
+                    0 0 70px rgba(255, 42, 133, 0.55),
+                    inset 0 0 28px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        @keyframes rainbowBorder {
+            0% { border-color: #ff2a85; box-shadow: 0 0 40px #ff2a85, 0 0 90px #ffd700; }
+            25% { border-color: #ffd700; box-shadow: 0 0 40px #ffd700, 0 0 90px #00f0ff; }
+            50% { border-color: #00f0ff; box-shadow: 0 0 40px #00f0ff, 0 0 90px #39ff14; }
+            75% { border-color: #39ff14; box-shadow: 0 0 40px #39ff14, 0 0 90px #ff2a85; }
+            100% { border-color: #ff2a85; box-shadow: 0 0 40px #ff2a85, 0 0 90px #ffd700; }
+        }
+
+        @keyframes machineShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+            75% { transform: translate(3px, -2px) rotate(0.5deg); }
+        }
+
+        /* Screen Flash Overlay */
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0;
+        }
+        .jackpot-active #flash-overlay {
+            animation: screenStrobe 0.35s ease-in-out 5;
+        }
+        @keyframes screenStrobe {
+            0%, 100% { opacity: 0; background: transparent; }
+            50% { opacity: 0.35; background: radial-gradient(circle, #ffd700, #ff2a85, transparent); }
+        }
+
+        /* Reel Window */
+        .reel-window {
+            background: linear-gradient(180deg, #090312 0%, #1d1033 50%, #090312 100%);
+            border: 3px solid var(--neon-gold);
+            box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.9), inset 0 -12px 24px rgba(0, 0, 0, 0.9), 0 0 15px rgba(255, 215, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reel-symbol {
+            transition: transform 0.08s ease-out, filter 0.1s;
+        }
+
+        .reel-spinning .reel-symbol {
+            filter: blur(2.5px);
+            animation: reelJitter 0.09s linear infinite;
+        }
+
+        @keyframes reelJitter {
+            0% { transform: translateY(-18px) scale(0.95); }
+            50% { transform: translateY(18px) scale(1.05); }
+            100% { transform: translateY(-18px) scale(0.95); }
+        }
+
+        .reel-stopped {
+            animation: reelClunk 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+
+        @keyframes reelClunk {
+            0% { transform: translateY(-14px) scale(1.08); }
+            60% { transform: translateY(6px) scale(0.97); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* Interactive Pullable Lever */
+        .lever-arm {
+            transform-origin: bottom center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .lever-arm.pulled {
+            transform: scaleY(-0.55) rotate(8deg) translateY(-10px);
+        }
+
+        .lever-knob {
+            background: radial-gradient(circle at 35% 35%, #ff85a2, #ff0055 60%, #7a0029 100%);
+            box-shadow: 0 0 16px rgba(255, 0, 85, 0.8), inset 0 -4px 8px rgba(0,0,0,0.4);
+        }
+
+        /* Glowing Spin Button */
+        .btn-spin {
+            background: linear-gradient(180deg, #ffdd57 0%, #ff9900 50%, #e65100 100%);
+            border: 3px solid #fff3b0;
+            box-shadow: 0 6px 0 #7a2900, 0 0 25px rgba(255, 165, 0, 0.65);
+            transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+        }
+        .btn-spin:hover:not(:disabled) {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 0 #7a2900, 0 0 38px rgba(255, 215, 0, 0.9);
+        }
+        .btn-spin:active:not(:disabled) {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #7a2900, 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        .btn-spin:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* Floating Meme Banner */
+        #meme-banner {
+            display: none;
+            position: fixed;
+            top: 14%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            z-index: 60;
+            text-shadow:
+                0 0 15px #ff2a85,
+                0 0 30px #ffd700,
+                4px 4px 0 #000;
+            animation: memePop 0.45s cubic-bezier(0.17, 1.67, 0.5, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes memePop {
+            0% { transform: translateX(-50%) scale(0.2) rotate(-8deg); opacity: 0; }
+            60% { transform: translateX(-50%) scale(1.12) rotate(3deg); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Marquee Title Glow */
+        .neon-title {
+            text-shadow:
+                0 0 10px rgba(255, 42, 133, 0.9),
+                0 0 25px rgba(255, 215, 0, 0.7),
+                0 0 45px rgba(0, 240, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Chaotic Random Floating Background -->
+    <div id="bg-chaos" aria-hidden="true"></div>
+
+    <!-- Screen Flash Overlay on Jackpot -->
+    <div id="flash-overlay" aria-hidden="true"></div>
+
+    <!-- Confetti Explosion Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Meme Jackpot Text -->
+    <div id="meme-banner" class="text-center px-4">
+        <div class="font-arcade text-3xl sm:text-5xl md:text-6xl text-yellow-300 tracking-wide whitespace-nowrap">
+            I JUST HIT A JACKPOT!!
+        </div>
+        <div id="meme-subtext" class="mt-2 inline-block bg-pink-600/90 border-2 border-white rounded-full px-5 py-1 font-black text-sm sm:text-lg shadow-lg">
+            UNLIMITED FREE PLAY
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <header class="relative z-20 w-[95vw] max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-pink-500/20 border border-pink-400/50 text-pink-200">
+                Meme Edition 777
+            </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
+            <!-- BGM Controls -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-950/80 border border-cyan-400/40">
+                <label class="cursor-pointer px-2 py-1 rounded-lg bg-cyan-900/70 hover:bg-cyan-800 border border-cyan-400/50 text-xs font-bold text-cyan-100 transition flex items-center gap-1" title="Upload an MP3/audio file to loop as background music">
+                    <span>🎧</span>
+                    <span id="bgm-label">BGM MP3</span>
+                    <input id="bgm-audio-input" type="file" accept="audio/*" class="hidden">
+                </label>
+
+                <button id="bgm-toggle-btn" class="px-2 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-cyan-400/40 text-xs font-bold text-cyan-200 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Play / Pause BGM" disabled>
+                    <span id="bgm-toggle-icon">▶️</span>
+                </button>
+
+                <input id="bgm-volume-slider" type="range" min="0" max="1" step="0.01" value="0.4" class="w-16 sm:w-20 accent-cyan-400 cursor-pointer" title="BGM Volume">
+
+                <button id="bgm-clear-btn" class="hidden px-1.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-900 border border-red-400/40 text-[10px] font-bold text-red-200 transition" title="Remove saved BGM">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Custom Meme MP3 Upload -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-950/80 border border-purple-400/40">
+                <label class="cursor-pointer px-2 py-1 rounded-lg bg-purple-900/70 hover:bg-purple-800 border border-purple-400/50 text-xs font-bold text-purple-100 transition flex items-center gap-1" title="Upload your own TikTok/YouTube MP3 meme sound for jackpots">
+                    <span>🎵</span>
+                    <span id="custom-audio-label">Jackpot MP3</span>
+                    <input id="custom-audio-input" type="file" accept="audio/*" class="hidden">
+                </label>
+
+                <button id="jackpot-play-btn" class="px-2 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-purple-400/40 text-xs font-bold text-purple-200 transition" title="Preview / Play Jackpot Sound">
+                    <span id="jackpot-play-icon">🔊</span>
+                </button>
+
+                <input id="jackpot-volume-slider" type="range" min="0" max="1" step="0.01" value="1" class="w-16 sm:w-20 accent-purple-400 cursor-pointer" title="Jackpot Sound Volume">
+
+                <button id="jackpot-clear-btn" class="hidden px-1.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-900 border border-red-400/40 text-[10px] font-bold text-red-200 transition" title="Remove saved Jackpot MP3">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Mute / Unmute Toggle -->
+            <button id="mute-btn" class="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-400/50 text-xs font-bold text-cyan-200 transition flex items-center gap-1.5">
+                <span id="mute-icon">🔊</span>
+                <span id="mute-text">Sound ON</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Title -->
+    <div class="relative z-20 text-center mb-4">
+        <h1 class="font-arcade neon-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 tracking-wider leading-none">
+            MEGA MEME SLOTS
+        </h1>
+        <p id="status-msg" class="mt-2 text-base sm:text-xl md:text-2xl font-bold text-cyan-200 min-h-[2rem]">
+            Pull the lever or mash SPIN to test your luck!
+        </p>
+    </div>
+
+    <!-- Machine + Lever Assembly -->
+    <main class="relative z-20 flex items-center justify-center w-[95vw] max-w-6xl px-1 sm:px-2">
+        <!-- Slot Machine Chassis -->
+        <div class="machine-chassis relative rounded-[3rem] p-5 sm:p-8 md:p-12 w-full flex-1">
+
+            <!-- Stats Row: Total Spins, Win Streak, Jackpots -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 mb-6 sm:mb-8">
+                <div class="bg-black/65 border-2 border-cyan-500/50 rounded-3xl p-3 sm:p-5 text-center shadow-lg">
+                    <div class="text-xs sm:text-base font-bold uppercase text-cyan-300 tracking-wider">Spins</div>
+                    <div id="spins-display" class="font-arcade text-3xl sm:text-5xl md:text-6xl text-yellow-300 mt-1">0</div>
+                </div>
+                <div class="bg-black/65 border-2 border-pink-500/50 rounded-3xl p-3 sm:p-5 text-center shadow-lg">
+                    <div class="text-xs sm:text-base font-bold uppercase text-pink-300 tracking-wider">Streak</div>
+                    <div id="streak-display" class="font-arcade text-3xl sm:text-5xl md:text-6xl text-pink-400 mt-1">0 🔥</div>
+                </div>
+                <div class="bg-black/65 border-2 border-yellow-500/50 rounded-3xl p-3 sm:p-5 text-center shadow-lg">
+                    <div class="text-xs sm:text-base font-bold uppercase text-yellow-300 tracking-wider">Jackpots</div>
+                    <div id="jackpots-display" class="font-arcade text-3xl sm:text-5xl md:text-6xl text-green-300 mt-1">0 🏆</div>
+                </div>
+            </div>
+
+            <!-- 3 Spinning Reels -->
+            <div class="reel-window rounded-[2.5rem] p-4 sm:p-8 mb-6 sm:mb-8">
+                <!-- Center Payline Indicator -->
+                <div class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 bg-pink-500/70 shadow-[0_0_20px_#ff2a85] z-10"></div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-7 relative z-0">
+                    <div id="reel-0" class="h-64 sm:h-80 md:h-96 rounded-3xl bg-gradient-to-b from-slate-900 via-purple-950/70 to-slate-900 border-4 border-white/25 flex items-center justify-center shadow-inner">
+                        <span class="reel-symbol text-8xl sm:text-[9rem] md:text-[11rem] leading-none">7️⃣</span>
+                    </div>
+                    <div id="reel-1" class="h-64 sm:h-80 md:h-96 rounded-3xl bg-gradient-to-b from-slate-900 via-purple-950/70 to-slate-900 border-4 border-white/25 flex items-center justify-center shadow-inner">
+                        <span class="reel-symbol text-8xl sm:text-[9rem] md:text-[11rem] leading-none">💎</span>
+                    </div>
+                    <div id="reel-2" class="h-64 sm:h-80 md:h-96 rounded-3xl bg-gradient-to-b from-slate-900 via-purple-950/70 to-slate-900 border-4 border-white/25 flex items-center justify-center shadow-inner">
+                        <span class="reel-symbol text-8xl sm:text-[9rem] md:text-[11rem] leading-none">7️⃣</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Action Controls -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="spin-btn" class="btn-spin w-full flex-1 font-arcade text-3xl sm:text-5xl md:text-6xl text-black rounded-[2rem] py-6 sm:py-8 px-12 tracking-widest uppercase">
+                    SPIN
+                </button>
+            </div>
+
+            <!-- Footer Info Row -->
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-center text-sm">
+                <span class="text-purple-200/90 font-semibold text-sm sm:text-base text-center">
+                    Unlimited Free Play • 3 Match = JACKPOT • Press SPACE or Pull the Lever
+                </span>
+            </div>
+        </div>
+
+        <!-- Interactive Pullable Lever (Right Side of Machine) -->
+        <div id="lever-container" class="hidden sm:flex flex-col items-center justify-center ml-4 -mt-8 relative h-[28rem] md:h-[34rem] w-28 cursor-pointer shrink-0" title="Pull lever to spin!">
+            <!-- Lever Base Socket -->
+            <div class="absolute bottom-14 left-0 w-12 h-32 bg-gradient-to-r from-slate-500 to-slate-800 border-2 border-cyan-400/70 rounded-r-3xl shadow-2xl"></div>
+            <!-- Moving Arm + Red Knob -->
+            <div id="lever-arm" class="lever-arm relative flex flex-col items-center h-[22rem] md:h-[26rem] justify-start">
+                <div class="lever-knob w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-pink-200 flex items-center justify-center text-lg md:text-xl font-black text-white/95 shadow-2xl">
+                    PULL
+                </div>
+                <div class="w-7 flex-1 bg-gradient-to-r from-slate-300 via-white to-slate-500 rounded-b-xl shadow-lg"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Note for Custom MP3 -->
+    <footer class="relative z-20 mt-4 text-center text-[11px] text-purple-200/60 max-w-md px-3">
+        Tip: Uploaded <strong>BGM MP3</strong> and <strong>Custom MP3</strong> files are saved locally in your browser so they persist across refreshes!
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. CHAOTIC RANDOM FLOATING BACKGROUND (EMOJIS + MEME STICKERS)
+           ========================================================= */
+        const chaosEmojis = [
+            '🤡', '💀', '🗿', '🐸', '🦆', '🍌', '🍕', '🌮', '🔥', '🚀',
+            '💎', '🧠', '👁️', '🐀', '🧀', '🧃', '🧻', '💸', '🎰', '⚡',
+            '🌈', '💩', '🦖', '🛸', '📢', '🚨', '🧢', '🍿', '🪙', '🎲',
+            '✨', '👀', '∑', 'π', '∞'
+        ];
+
+        const memeStickers = [
+            'STONKS', 'BONK', 'POG', 'GG EZ', 'NO CAP', 'BRUH', 'SHEESH',
+            'RATIO', 'SKILL ISSUE', 'L + RATIO', 'REAL', 'SUSSY', 'BINGO',
+            'RNGESUS', 'JACKPOT?', 'EZ CLAP', 'COPE', 'OH NO', 'WHOA', 'YEET'
+        ];
+
+        const stickerColors = [
+            '#ff2a85', '#00f0ff', '#ffd700', '#39ff14', '#ff7b00', '#c77dff', '#ff4d6d'
+        ];
+
+        function populateChaosBackground() {
+            const container = document.getElementById('bg-chaos');
+            container.innerHTML = '';
+            const count = 56;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                const isSticker = Math.random() < 0.34;
+                const driftX = (Math.random() < 0.5 ? -1 : 1) * (20 + Math.random() * 55);
+                const startRot = (Math.random() - 0.5) * 32;
+
+                el.className = isSticker ? 'floater meme-sticker' : 'floater';
+                el.style.setProperty('--drift-x', `${driftX}px`);
+                el.style.setProperty('--start-rot', `${startRot}deg`);
+
+                if (isSticker) {
+                    el.textContent = memeStickers[Math.floor(Math.random() * memeStickers.length)];
+                    el.style.color = stickerColors[Math.floor(Math.random() * stickerColors.length)];
+                    el.style.fontSize = `${12 + Math.random() * 14}px`;
+                    el.style.opacity = (0.14 + Math.random() * 0.2).toFixed(2);
+                    el.style.animationName = 'driftUpWobble';
+                } else {
+                    el.textContent = chaosEmojis[Math.floor(Math.random() * chaosEmojis.length)];
+                    el.style.fontSize = `${18 + Math.random() * 44}px`;
+                    el.style.opacity = (0.14 + Math.random() * 0.22).toFixed(2);
+                    el.style.animationName = 'driftUp';
+                }
+
+                el.style.left = `${Math.random() * 96}%`;
+                el.style.animationDuration = `${9 + Math.random() * 20}s`;
+                el.style.animationDelay = `-${Math.random() * 24}s`;
+                container.appendChild(el);
+            }
+        }
+        populateChaosBackground();
+
+        /* Subtle mouse parallax on background */
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 18;
+            const y = (e.clientY / window.innerHeight - 0.5) * 18;
+            document.getElementById('bg-chaos').style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        /* =========================================================
+           2. WEB AUDIO API + SPEECH SYNTHESIS + CUSTOM MP3 + BGM + INDEXEDDB
+           ========================================================= */
+        let audioCtx = null;
+        let isMuted = false;
+        let customAudioUrl = null;
+        let customAudioEl = null;
+        let jackpotTargetVolume = 1.0;
+
+        // Background Music (BGM) state
+        let bgmUrl = null;
+        let bgmEl = new Audio();
+        bgmEl.loop = true;
+        let bgmTargetVolume = 0.4;
+        bgmEl.volume = bgmTargetVolume;
+        let bgmLoaded = false;
+        let bgmUserPaused = false;
+        let duckFadeInterval = null;
+
+        // IndexedDB helper for persistent local audio files
+        const AUDIO_DB_NAME = 'MegaMemeSlotsAudioDB';
+        const AUDIO_STORE_NAME = 'tracks';
+
+        function openAudioDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const req = indexedDB.open(AUDIO_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+                        db.createObjectStore(AUDIO_STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveAudioTrack(key, fileBlob, fileName) {
+            try {
+                const db = await openAudioDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+                    tx.objectStore(AUDIO_STORE_NAME).put({ blob: fileBlob, name: fileName }, key);
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (err) {
+                console.warn('Could not save audio to IndexedDB:', err);
+            }
+        }
+
+        async function loadAudioTrack(key) {
+            try {
+                const db = await openAudioDB();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(AUDIO_STORE_NAME).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (err) {
+                console.warn('Could not load audio from IndexedDB:', err);
+                return null;
+            }
+        }
+
+        async function deleteAudioTrack(key) {
+            try {
+                const db = await openAudioDB();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+                    tx.objectStore(AUDIO_STORE_NAME).delete(key);
+                    tx.oncomplete = resolve;
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (err) {
+                console.warn('Could not delete audio from IndexedDB:', err);
+            }
+        }
+
+        function setBgmPulseClass(active) {
+            document.body.classList.toggle('bgm-playing', active);
+        }
+
+        function updateBgmUI() {
+            const toggleBtn = document.getElementById('bgm-toggle-btn');
+            const toggleIcon = document.getElementById('bgm-toggle-icon');
+            const clearBtn = document.getElementById('bgm-clear-btn');
+            toggleBtn.disabled = !bgmLoaded;
+            clearBtn.classList.toggle('hidden', !bgmLoaded);
+            const isPlaying = bgmLoaded && !bgmEl.paused && !isMuted;
+            toggleIcon.textContent = !bgmEl.paused && bgmLoaded ? '⏸️' : '▶️';
+            setBgmPulseClass(isPlaying);
+        }
+
+        function fadeBgmVolume(targetVol, durationMs = 350) {
+            if (!bgmLoaded) return;
+            if (duckFadeInterval) clearInterval(duckFadeInterval);
+            const clampedTarget = Math.max(0, Math.min(1, targetVol));
+            const startVol = bgmEl.volume;
+            const steps = 14;
+            const stepTime = Math.max(15, Math.floor(durationMs / steps));
+            let currentStep = 0;
+
+            duckFadeInterval = setInterval(() => {
+                currentStep += 1;
+                const ratio = Math.min(1, currentStep / steps);
+                bgmEl.volume = startVol + (clampedTarget - startVol) * ratio;
+                if (currentStep >= steps) {
+                    clearInterval(duckFadeInterval);
+                    duckFadeInterval = null;
+                    bgmEl.volume = clampedTarget;
+                }
+            }, stepTime);
+        }
+
+        function duckBgmForJackpot() {
+            if (!bgmLoaded || isMuted || bgmEl.paused) return;
+            fadeBgmVolume(bgmTargetVolume * 0.12, 220);
+        }
+
+        function restoreBgmAfterJackpot() {
+            if (!bgmLoaded || isMuted || bgmEl.paused) return;
+            fadeBgmVolume(bgmTargetVolume, 550);
+        }
+
+        function tryAutoStartBgm() {
+            if (!bgmLoaded || isMuted || bgmUserPaused) return;
+            if (bgmEl.paused) {
+                bgmEl.volume = bgmTargetVolume;
+                bgmEl.play().then(() => updateBgmUI()).catch(() => {});
+            }
+        }
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTickSound() {
+            if (isMuted) return;
+            ensureAudioCtx();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(520 + Math.random() * 120, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.04);
+        }
+
+        function playReelClunk(pitch = 160) {
+            if (isMuted) return;
+            ensureAudioCtx();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(45, audioCtx.currentTime + 0.14);
+            gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.16);
+        }
+
+        function playSadTrombone() {
+            if (isMuted) return;
+            ensureAudioCtx();
+            const notes = [293.66, 277.18, 261.63, 246.94]; // D4 -> C#4 -> C4 -> B3
+            const start = audioCtx.currentTime;
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                const t = start + idx * 0.22;
+                const dur = idx === notes.length - 1 ? 0.5 : 0.2;
+                osc.frequency.setValueAtTime(freq, t);
+                if (idx === notes.length - 1) {
+                    osc.frequency.linearRampToValueAtTime(freq - 18, t + dur);
+                }
+                gain.gain.setValueAtTime(0.09, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + dur + 0.02);
+            });
+        }
+
+        function playSmallWinFanfare() {
+            if (isMuted) return;
+            ensureAudioCtx();
+            const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+            const start = audioCtx.currentTime;
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const t = start + idx * 0.09;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.3);
+            });
+        }
+
+        function playJackpotAudioMeme() {
+            if (isMuted) return;
+            ensureAudioCtx();
+            duckBgmForJackpot();
+
+            // Play custom uploaded MP3 if the user provided one
+            if (customAudioUrl) {
+                if (customAudioEl) {
+                    customAudioEl.pause();
+                    customAudioEl.currentTime = 0;
+                }
+                customAudioEl = new Audio(customAudioUrl);
+                customAudioEl.volume = jackpotTargetVolume;
+                customAudioEl.onended = () => restoreBgmAfterJackpot();
+                customAudioEl.play().catch(() => {});
+            } else {
+                // Built-in enthusiastic SpeechSynthesis voice
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance('I just hit a jackpot!');
+                    utter.rate = 1.15;
+                    utter.pitch = 1.25;
+                    utter.volume = jackpotTargetVolume;
+                    utter.onend = () => restoreBgmAfterJackpot();
+                    window.speechSynthesis.speak(utter);
+                }
+            }
+
+            // Fallback restore timer in case speech/audio event doesn't fire
+            setTimeout(() => restoreBgmAfterJackpot(), 3200);
+
+            // Loud celebratory brass + coin shower fanfare
+            const chord = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+            const now = audioCtx.currentTime;
+            chord.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+                const t = now + i * 0.06;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.95);
+            });
+
+            // Coin shower pings
+            for (let c = 0; c < 12; c++) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                const t = now + 0.15 + c * 0.08;
+                osc.frequency.setValueAtTime(1400 + Math.random() * 1100, t);
+                gain.gain.setValueAtTime(0.09, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.13);
+            }
+        }
+
+        /* =========================================================
+           3. CONFETTI EXPLOSION CANVAS
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function fireConfetti() {
+            const colors = ['#ff2a85', '#ffd700', '#00f0ff', '#39ff14', '#b5179e', '#ffffff'];
+            for (let i = 0; i < 140; i++) {
+                confettiParticles.push({
+                    x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 120,
+                    y: confettiCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: -8 - Math.random() * 14,
+                    size: 6 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 15,
+                    life: 1
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles = confettiParticles.filter(p => p.life > 0.02);
+            for (const p of confettiParticles) {
+                p.vy += 0.35; // gravity
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                p.life -= 0.008;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.globalAlpha = p.life;
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                cCtx.restore();
+            }
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        /* =========================================================
+           4. GAME STATE & SLOT LOGIC
+           ========================================================= */
+        const SYMBOLS = [
+            { char: '7️⃣', weight: 8 },
+            { char: '💎', weight: 10 },
+            { char: '💰', weight: 12 },
+            { char: '⭐', weight: 16 },
+            { char: '🔥', weight: 18 },
+            { char: '🍀', weight: 18 },
+            { char: '🍒', weight: 18 }
+        ];
+
+        function pickRandomSymbol() {
+            const total = SYMBOLS.reduce((acc, s) => acc + s.weight, 0);
+            let r = Math.random() * total;
+            for (const s of SYMBOLS) {
+                if (r < s.weight) return s;
+                r -= s.weight;
+            }
+            return SYMBOLS[0];
+        }
+
+        let totalSpins = 0;
+        let totalJackpots = 0;
+        let streak = 0;
+        let isSpinning = false;
+        let jackpotTimer = null;
+
+        const spinsEl = document.getElementById('spins-display');
+        const streakEl = document.getElementById('streak-display');
+        const jackpotsEl = document.getElementById('jackpots-display');
+        const statusEl = document.getElementById('status-msg');
+        const spinBtn = document.getElementById('spin-btn');
+        const leverContainer = document.getElementById('lever-container');
+        const leverArm = document.getElementById('lever-arm');
+        const memeBanner = document.getElementById('meme-banner');
+        const memeSubtext = document.getElementById('meme-subtext');
+        const reelEls = [
+            document.getElementById('reel-0'),
+            document.getElementById('reel-1'),
+            document.getElementById('reel-2')
+        ];
+
+        function updateUI() {
+            spinsEl.textContent = totalSpins;
+            streakEl.textContent = `${streak} 🔥`;
+            jackpotsEl.textContent = `${totalJackpots} 🏆`;
+        }
+
+        function clearJackpotEffects() {
+            document.body.classList.remove('jackpot-active');
+            memeBanner.style.display = 'none';
+            if (jackpotTimer) {
+                clearTimeout(jackpotTimer);
+                jackpotTimer = null;
+            }
+            // Stop any currently playing jackpot MP3 or meme voice
+            if (customAudioEl) {
+                customAudioEl.pause();
+                customAudioEl.currentTime = 0;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            // Smoothly restore BGM volume if it was ducked
+            restoreBgmAfterJackpot();
+        }
+
+        function triggerJackpotCelebration(symbolChar) {
+            clearJackpotEffects();
+            document.body.classList.add('jackpot-active');
+            memeSubtext.textContent = `TRIPLE ${symbolChar} • JACKPOT #${totalJackpots}!`;
+            memeBanner.style.display = 'block';
+            statusEl.textContent = `I JUST HIT A JACKPOT!! (Triple ${symbolChar})`;
+            fireConfetti();
+            playJackpotAudioMeme();
+
+            jackpotTimer = setTimeout(() => {
+                document.body.classList.remove('jackpot-active');
+                memeBanner.style.display = 'none';
+            }, 3400);
+        }
+
+        function animateLeverPull() {
+            leverArm.classList.add('pulled');
+            setTimeout(() => leverArm.classList.remove('pulled'), 380);
+        }
+
+        function startSpin() {
+            if (isSpinning) return;
+            ensureAudioCtx();
+            tryAutoStartBgm();
+            clearJackpotEffects();
+
+            totalSpins += 1;
+            isSpinning = true;
+            spinBtn.disabled = true;
+            animateLeverPull();
+            statusEl.textContent = 'Spinning... good luck!';
+            updateUI();
+
+            // Determine final symbols
+            const results = [pickRandomSymbol(), pickRandomSymbol(), pickRandomSymbol()];
+
+            const intervals = [];
+            reelEls.forEach((el, idx) => {
+                el.classList.remove('reel-stopped');
+                el.classList.add('reel-spinning');
+                intervals[idx] = setInterval(() => {
+                    const rand = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+                    el.querySelector('.reel-symbol').textContent = rand.char;
+                    if (idx === 0) playTickSound();
+                }, 65);
+            });
+
+            // Staggered reel stops: left, middle, right
+            const stopDelays = [750, 1250, 1750];
+            stopDelays.forEach((delay, idx) => {
+                setTimeout(() => {
+                    clearInterval(intervals[idx]);
+                    reelEls[idx].classList.remove('reel-spinning');
+                    reelEls[idx].classList.add('reel-stopped');
+                    reelEls[idx].querySelector('.reel-symbol').textContent = results[idx].char;
+                    playReelClunk(150 + idx * 45);
+
+                    if (idx === 2) {
+                        finishSpin(results);
+                    }
+                }, delay);
+            });
+        }
+
+        function finishSpin(results) {
+            isSpinning = false;
+            spinBtn.disabled = false;
+
+            const [a, b, c] = results;
+            if (a.char === b.char && b.char === c.char) {
+                totalJackpots += 1;
+                streak += 1;
+                triggerJackpotCelebration(a.char);
+            } else if (a.char === b.char || b.char === c.char || a.char === c.char) {
+                streak += 1;
+                statusEl.textContent = `Nice pair! Keep spinning!`;
+                playSmallWinFanfare();
+            } else {
+                streak = 0;
+                statusEl.textContent = 'RIP... no match! Pull again!';
+                playSadTrombone();
+            }
+
+            updateUI();
+        }
+
+        /* =========================================================
+           5. EVENT LISTENERS
+           ========================================================= */
+        spinBtn.addEventListener('click', () => startSpin());
+        leverContainer.addEventListener('click', () => startSpin());
+
+        document.getElementById('mute-btn').addEventListener('click', () => {
+            isMuted = !isMuted;
+            document.getElementById('mute-icon').textContent = isMuted ? '🔇' : '🔊';
+            document.getElementById('mute-text').textContent = isMuted ? 'Muted' : 'Sound ON';
+            if (isMuted) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+                if (customAudioEl) customAudioEl.pause();
+                bgmEl.muted = true;
+            } else {
+                bgmEl.muted = false;
+                tryAutoStartBgm();
+            }
+            updateBgmUI();
+        });
+
+        // BGM MP3 Upload
+        document.getElementById('bgm-audio-input').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (bgmUrl) URL.revokeObjectURL(bgmUrl);
+            bgmUrl = URL.createObjectURL(file);
+            bgmEl.src = bgmUrl;
+            bgmEl.volume = bgmTargetVolume;
+            bgmLoaded = true;
+            bgmUserPaused = false;
+            document.getElementById('bgm-label').textContent = 'BGM Loaded';
+            statusEl.textContent = `Loaded BGM track: ${file.name}`;
+            await saveAudioTrack('bgm', file, file.name);
+            if (!isMuted) {
+                bgmEl.play().then(() => updateBgmUI()).catch(() => updateBgmUI());
+            } else {
+                updateBgmUI();
+            }
+        });
+
+        // BGM Play / Pause Toggle
+        document.getElementById('bgm-toggle-btn').addEventListener('click', () => {
+            if (!bgmLoaded) return;
+            ensureAudioCtx();
+            if (bgmEl.paused) {
+                bgmUserPaused = false;
+                bgmEl.muted = isMuted;
+                bgmEl.volume = bgmTargetVolume;
+                bgmEl.play().then(() => updateBgmUI()).catch(() => {});
+            } else {
+                bgmUserPaused = true;
+                bgmEl.pause();
+                updateBgmUI();
+            }
+        });
+
+        // BGM Volume Slider
+        document.getElementById('bgm-volume-slider').addEventListener('input', (e) => {
+            bgmTargetVolume = parseFloat(e.target.value);
+            if (bgmLoaded && !document.body.classList.contains('jackpot-active')) {
+                bgmEl.volume = bgmTargetVolume;
+            }
+        });
+
+        // Clear Saved BGM
+        document.getElementById('bgm-clear-btn').addEventListener('click', async () => {
+            bgmEl.pause();
+            bgmEl.removeAttribute('src');
+            bgmEl.load();
+            if (bgmUrl) URL.revokeObjectURL(bgmUrl);
+            bgmUrl = null;
+            bgmLoaded = false;
+            bgmUserPaused = false;
+            document.getElementById('bgm-label').textContent = 'BGM MP3';
+            document.getElementById('bgm-audio-input').value = '';
+            await deleteAudioTrack('bgm');
+            statusEl.textContent = 'Removed saved BGM track.';
+            updateBgmUI();
+        });
+
+        // Jackpot Custom MP3 Upload
+        document.getElementById('custom-audio-input').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+            customAudioUrl = URL.createObjectURL(file);
+            document.getElementById('custom-audio-label').textContent = 'MP3 Loaded!';
+            document.getElementById('jackpot-clear-btn').classList.remove('hidden');
+            statusEl.textContent = `Loaded custom meme audio: ${file.name}`;
+            await saveAudioTrack('jackpot', file, file.name);
+        });
+
+        // Jackpot Sound Play / Preview Button
+        document.getElementById('jackpot-play-btn').addEventListener('click', () => {
+            if (isMuted) {
+                statusEl.textContent = 'Unmute sound first to preview the jackpot audio!';
+                return;
+            }
+            ensureAudioCtx();
+            duckBgmForJackpot();
+            if (customAudioUrl) {
+                if (customAudioEl) {
+                    customAudioEl.pause();
+                    customAudioEl.currentTime = 0;
+                }
+                customAudioEl = new Audio(customAudioUrl);
+                customAudioEl.volume = jackpotTargetVolume;
+                customAudioEl.onended = () => restoreBgmAfterJackpot();
+                customAudioEl.play().catch(() => {});
+            } else if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance('I just hit a jackpot!');
+                utter.rate = 1.15;
+                utter.pitch = 1.25;
+                utter.volume = jackpotTargetVolume;
+                utter.onend = () => restoreBgmAfterJackpot();
+                window.speechSynthesis.speak(utter);
+            }
+            setTimeout(() => restoreBgmAfterJackpot(), 3200);
+        });
+
+        // Jackpot Volume Slider
+        document.getElementById('jackpot-volume-slider').addEventListener('input', (e) => {
+            jackpotTargetVolume = parseFloat(e.target.value);
+            if (customAudioEl) {
+                customAudioEl.volume = jackpotTargetVolume;
+            }
+        });
+
+        // Clear Saved Jackpot MP3
+        document.getElementById('jackpot-clear-btn').addEventListener('click', async () => {
+            if (customAudioEl) customAudioEl.pause();
+            if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+            customAudioUrl = null;
+            document.getElementById('custom-audio-label').textContent = 'Jackpot MP3';
+            document.getElementById('jackpot-clear-btn').classList.add('hidden');
+            document.getElementById('custom-audio-input').value = '';
+            await deleteAudioTrack('jackpot');
+            statusEl.textContent = 'Removed saved Jackpot MP3 (back to meme voice).';
+        });
+
+        // Restore persisted audio tracks on page load
+        async function restorePersistedAudio() {
+            const savedBgm = await loadAudioTrack('bgm');
+            if (savedBgm?.blob) {
+                bgmUrl = URL.createObjectURL(savedBgm.blob);
+                bgmEl.src = bgmUrl;
+                bgmEl.volume = bgmTargetVolume;
+                bgmLoaded = true;
+                document.getElementById('bgm-label').textContent = 'BGM Loaded';
+                updateBgmUI();
+            }
+
+            const savedJackpot = await loadAudioTrack('jackpot');
+            if (savedJackpot?.blob) {
+                customAudioUrl = URL.createObjectURL(savedJackpot.blob);
+                document.getElementById('custom-audio-label').textContent = 'MP3 Loaded!';
+                document.getElementById('jackpot-clear-btn').classList.remove('hidden');
+            }
+        }
+        restorePersistedAudio();
+
+        // Keyboard Spacebar shortcut to spin
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !isSpinning) {
+                e.preventDefault();
+                startSpin();
+            }
+        });
+
+        updateUI();
+        updateBgmUI();
+    </script>
+</body>
+</html>
